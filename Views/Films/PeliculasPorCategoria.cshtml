@@ -1,0 +1,49 @@
+@model IEnumerable<SakilaApp.Models.Film>
+
+@{
+    ViewData["Title"] = "Películas por categoría";
+    var categorias = ViewData["Categorias"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+}
+
+<h2>Películas por categoría</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="categoria" class="form-select" asp-items="categorias">
+            <option value="">-- Selecciona una categoría --</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (Model.Any())
+{
+    <p><strong>@Model.Count()</strong> película(s) encontrada(s) en <em>@ViewData["Categoria"]</em></p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Duración (min)</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td>@f.Title</td>
+                    <td>@f.ReleaseYear</td>
+                    <td>@f.Length</td>
+                    <td>@f.Rating</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewData["Categoria"] != null)
+{
+    <p class="text-muted">No se encontraron películas para esa categoría.</p>
+}

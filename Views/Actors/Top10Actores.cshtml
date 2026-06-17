@@ -1,0 +1,42 @@
+@model IEnumerable<SakilaApp.Models.ActorEstadistica>
+
+@{
+    string titulo = ViewData["Titulo"]?.ToString() ?? "Actores";
+    ViewData["Title"] = titulo;
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2>@titulo</h2>
+    <a asp-action="Ejercicios" class="btn btn-outline-secondary btn-sm">← Volver a ejercicios</a>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Actor</th>
+            <th class="text-end">Películas</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int i = 1; }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@i++</td>
+                <td>
+                    <strong>@item.NombreCompleto</strong>
+                    <small class="text-muted ms-2">(ID: @item.ActorId)</small>
+                </td>
+                <td class="text-end">
+                    <span class="badge bg-primary fs-6">@item.CantidadPeliculas</span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No se encontraron resultados.</div>
+}

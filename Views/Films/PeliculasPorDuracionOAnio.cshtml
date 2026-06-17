@@ -1,0 +1,53 @@
+@model IEnumerable<SakilaApp.Models.Film>
+
+@{
+    ViewData["Title"] = "Películas por duración o año";
+}
+
+<h2>Películas por duración o año</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-2">
+        <input type="number" name="duracionMin" value="@ViewData["DuracionMin"]" class="form-control" placeholder="Duración mín (min)" />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="duracionMax" value="@ViewData["DuracionMax"]" class="form-control" placeholder="Duración máx (min)" />
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="anio" value="@ViewData["Anio"]" class="form-control" placeholder="Año" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-action="PeliculasPorDuracionOAnio" class="btn btn-secondary">Limpiar</a>
+    </div>
+</form>
+
+@if (Model.Any())
+{
+    <p><strong>@Model.Count()</strong> película(s) encontrada(s)</p>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Año</th>
+                <th>Duración (min)</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var f in Model)
+            {
+                <tr>
+                    <td>@f.Title</td>
+                    <td>@f.ReleaseYear</td>
+                    <td>@f.Length</td>
+                    <td>@f.Rating</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else if (ViewData["DuracionMin"] != null || ViewData["DuracionMax"] != null || ViewData["Anio"] != null)
+{
+    <p class="text-muted">No se encontraron películas con esos filtros.</p>
+}

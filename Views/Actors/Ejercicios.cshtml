@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Ejercicios – Actores";
+}
+
+<h2 class="mb-4">Ejercicios – Actores (Sakila)</h2>
+
+<div class="row g-4">
+
+    <div class="col-12">
+        <h4 class="text-danger border-bottom pb-1">Retos</h4>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">21. Top 10 actores con más películas</h6>
+                <p class="card-text text-muted small">Los 10 actores con mayor número de películas registradas.</p>
+                <a asp-action="Top10Actores" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">22. Películas por actor específico</h6>
+                <p class="card-text text-muted small">Busca las películas donde aparece un actor por nombre/apellido.</p>
+                <a asp-action="PeliculasPorActor" class="btn btn-outline-danger btn-sm">Buscar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">30. Actor con más películas</h6>
+                <p class="card-text text-muted small">El actor que aparece en la mayor cantidad de películas.</p>
+                <a asp-action="ActorMasPeliculas" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+</div>

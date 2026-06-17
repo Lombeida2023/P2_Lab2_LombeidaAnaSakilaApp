@@ -1,0 +1,71 @@
+@model IEnumerable<SakilaApp.Models.Film>
+
+@{
+    ViewData["Title"] = "Películas por Actor";
+    string? nombre = ViewData["Nombre"]?.ToString();
+    string? apellido = ViewData["Apellido"]?.ToString();
+
+    string RatingLabel(string? r) => r ?? "—";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2>Películas por Actor</h2>
+    <a asp-action="Ejercicios" class="btn btn-outline-secondary btn-sm">← Volver a ejercicios</a>
+</div>
+
+<form asp-action="PeliculasPorActor" method="get" class="card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Nombre del actor</label>
+            <input type="text" name="nombre" value="@nombre" class="form-control" placeholder="Ej: PENELOPE" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Apellido del actor</label>
+            <input type="text" name="apellido" value="@apellido" class="form-control" placeholder="Ej: GUINESS" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(nombre) || !string.IsNullOrWhiteSpace(apellido))
+{
+    <p class="text-muted">
+        Películas encontradas para actor con
+        @if (!string.IsNullOrWhiteSpace(nombre)) { <span>nombre contiene "<strong>@nombre</strong>"</span> }
+        @if (!string.IsNullOrWhiteSpace(nombre) && !string.IsNullOrWhiteSpace(apellido)) { <span> y </span> }
+        @if (!string.IsNullOrWhiteSpace(apellido)) { <span>apellido contiene "<strong>@apellido</strong>"</span> }
+        : <strong>@Model.Count()</strong> resultados
+    </p>
+
+    <table class="table table-striped table-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Título</th>
+                <th>Duración (min)</th>
+                <th>Clasificación</th>
+                <th>Costo reemplazo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int i = 1; }
+            @foreach (var film in Model)
+            {
+                <tr>
+                    <td>@i++</td>
+                    <td><strong>@film.Title</strong></td>
+                    <td>@(film.Length.HasValue ? film.Length + " min" : "—")</td>
+                    <td>@RatingLabel(film.Rating)</td>
+                    <td>$@film.ReplacementCost.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">No se encontraron películas para ese actor.</div>
+    }
+}

@@ -1,0 +1,231 @@
+/* ─── Base ─────────────────────────────────────────────────── */
+html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 15px; }
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2d3748;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin-bottom: 0;
+}
+
+/* ─── Navbar ────────────────────────────────────────────────── */
+.sakila-navbar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    padding: 0.6rem 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.sakila-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.brand-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.brand-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.brand-accent {
+    color: #e94560;
+}
+
+.sakila-nav-link {
+    color: rgba(255,255,255,0.82) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 8px;
+    transition: background 0.18s, color 0.18s;
+}
+
+.sakila-nav-link:hover,
+.sakila-nav-link:focus {
+    color: #ffffff !important;
+    background: rgba(255,255,255,0.12);
+}
+
+.sakila-navbar .dropdown-toggle::after {
+    opacity: 0.6;
+}
+
+/* ─── Dropdown ──────────────────────────────────────────────── */
+.sakila-dropdown {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    padding: 0.5rem;
+    min-width: 220px;
+    animation: fadeDropdown 0.15s ease;
+}
+
+@keyframes fadeDropdown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.sakila-dropdown .dropdown-item {
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.875rem;
+    color: #2d3748;
+    transition: background 0.15s;
+}
+
+.sakila-dropdown .dropdown-item:hover {
+    background: #f0f4ff;
+    color: #0f3460;
+}
+
+.sakila-dropdown .dropdown-divider {
+    margin: 0.3rem 0.5rem;
+    opacity: 0.15;
+}
+
+.sakila-dropdown .dropdown-header {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem 0.1rem;
+}
+
+/* ─── Login partial (en navbar) ─────────────────────────────── */
+.sakila-navbar .nav-link,
+.sakila-navbar a.btn {
+    color: rgba(255,255,255,0.82);
+}
+
+.sakila-navbar .btn-outline-secondary {
+    border-color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.82);
+}
+
+.sakila-navbar .btn-outline-secondary:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.5);
+    color: #fff;
+}
+
+/* ─── Main content ──────────────────────────────────────────── */
+.sakila-main {
+    min-height: calc(100vh - 130px);
+}
+
+/* ─── Cards globales ────────────────────────────────────────── */
+.card {
+    border-radius: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+/* ─── Tablas ────────────────────────────────────────────────── */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ─── Botones ───────────────────────────────────────────────── */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:focus,
+.btn:active:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.15rem rgba(99,102,241,0.35);
+}
+
+/* ─── Formularios ───────────────────────────────────────────── */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #d1d5db;
+    font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0f3460;
+}
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.sakila-footer {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    padding: 1rem 0;
+    margin-top: 3rem;
+}
+
+/* ─── Badges ────────────────────────────────────────────────── */
+.badge {
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* ─── Alerts ────────────────────────────────────────────────── */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* ─── Paginación ────────────────────────────────────────────── */
+.page-link {
+    border-radius: 6px !important;
+    margin: 0 2px;
+    border: 1px solid #e2e8f0;
+    color: #0f3460;
+}
+
+.page-item.active .page-link {
+    background-color: #0f3460;
+    border-color: #0f3460;
+}
+
+/* ─── Form floating placeholders ───────────────────────────── */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}

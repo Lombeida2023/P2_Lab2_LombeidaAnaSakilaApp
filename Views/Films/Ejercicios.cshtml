@@ -1,0 +1,264 @@
+@{
+    ViewData["Title"] = "Ejercicios – Películas";
+}
+
+<h2 class="mb-4">Ejercicios – Películas (Sakila)</h2>
+
+<div class="row g-4">
+
+    <!-- BÁSICOS -->
+    <div class="col-12">
+        <h4 class="text-primary border-bottom pb-1">Ejercicios Básicos</h4>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">1. Todas las películas (A–Z)</h6>
+                <p class="card-text text-muted small">Ordenadas alfabéticamente por título.</p>
+                <a asp-action="Index" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">2. Las 10 primeras registradas</h6>
+                <p class="card-text text-muted small">Las 10 películas con menor ID (primeras en la BD).</p>
+                <a asp-action="Top10Primeras" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">3. Las 20 más largas</h6>
+                <p class="card-text text-muted small">Las 20 películas con mayor duración.</p>
+                <a asp-action="Top20MasLargas" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">4. Duración mayor a 120 min</h6>
+                <p class="card-text text-muted small">Películas con Length &gt; 120.</p>
+                <a asp-action="MayorA120" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">5. Entre 90 y 120 minutos</h6>
+                <p class="card-text text-muted small">Películas cuya duración está entre 90 y 120 min.</p>
+                <a asp-action="ByLength" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">6. Título contiene "LOVE"</h6>
+                <p class="card-text text-muted small">Películas cuyo título incluye la palabra LOVE.</p>
+                <a asp-action="ContieneLove" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">7. Título comienza con "A"</h6>
+                <p class="card-text text-muted small">Películas cuyo título empieza por la letra A.</p>
+                <a asp-action="ComienzaConA" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">8. Título termina con "N"</h6>
+                <p class="card-text text-muted small">Películas cuyo título termina en la letra N.</p>
+                <a asp-action="TerminaConN" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">9. Clasificación PG</h6>
+                <p class="card-text text-muted small">Películas con rating = PG.</p>
+                <a asp-action="ClasificacionPG" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">10. Clasificación PG-13 o R</h6>
+                <p class="card-text text-muted small">Películas con rating PG-13 o R.</p>
+                <a asp-action="ClasificacionPG13oR" class="btn btn-outline-primary btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERMEDIOS -->
+    <div class="col-12 mt-2">
+        <h4 class="text-success border-bottom pb-1">Ejercicios Intermedios</h4>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">11. Categoría Drama</h6>
+                <p class="card-text text-muted small">Todas las películas de Drama.</p>
+                <a asp-action="ByCategory" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">12. Categoría Comedy</h6>
+                <p class="card-text text-muted small">Todas las películas de Comedy.</p>
+                <a asp-action="PeliculasComedy" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">13. Drama + más de 100 min</h6>
+                <p class="card-text text-muted small">Drama con duración mayor a 100 minutos.</p>
+                <a asp-action="DramaMas100" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">14. Action por duración (desc)</h6>
+                <p class="card-text text-muted small">Películas de Action de mayor a menor duración.</p>
+                <a asp-action="ActionPorDuracion" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">15. Top 5 Horror (A–Z)</h6>
+                <p class="card-text text-muted small">Las primeras 5 películas de Horror por título.</p>
+                <a asp-action="Top5Horror" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">16. Conteo por categoría</h6>
+                <p class="card-text text-muted small">Cuántas películas tiene cada categoría.</p>
+                <a asp-action="ConteoCategoria" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">17. Cuántas son PG</h6>
+                <p class="card-text text-muted small">Cantidad de películas con clasificación PG.</p>
+                <a asp-action="ConteoPG" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">18. Total de películas</h6>
+                <p class="card-text text-muted small">Cantidad total de películas en la base de datos.</p>
+                <a asp-action="TotalPeliculas" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">19. Costo reemplazo &gt; $20</h6>
+                <p class="card-text text-muted small">Películas con ReplacementCost mayor a $20.</p>
+                <a asp-action="CostoReemplazoMayor20" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">20. Duración &gt;100 y costo &lt;$20</h6>
+                <p class="card-text text-muted small">Length &gt; 100 min y ReplacementCost &lt; $20.</p>
+                <a asp-action="DuracionYCostoMenor20" class="btn btn-outline-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RETOS -->
+    <div class="col-12 mt-2">
+        <h4 class="text-danger border-bottom pb-1">Retos</h4>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">Películas nunca alquiladas</h6>
+                <p class="card-text text-muted small">Films que no tienen ningún alquiler registrado.</p>
+                <a asp-action="PeliculasSinAlquilar" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">Las 10 más alquiladas</h6>
+                <p class="card-text text-muted small">Top 10 películas con mayor número de alquileres.</p>
+                <a asp-action="MasAlquiladas" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">Promedio duración por categoría</h6>
+                <p class="card-text text-muted small">Duración promedio (minutos) de películas por categoría.</p>
+                <a asp-action="PromedioPorCategoria" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">Categoría con más películas</h6>
+                <p class="card-text text-muted small">La categoría que contiene la mayor cantidad de títulos.</p>
+                <a asp-action="CategoriaMasPeliculas" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+</div>

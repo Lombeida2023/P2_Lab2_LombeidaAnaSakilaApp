@@ -1,0 +1,68 @@
+@model IEnumerable<SakilaApp.Models.Customer>
+
+@{
+    ViewData["Title"] = "Clientes por Apellido";
+    string? apellido = ViewData["Apellido"]?.ToString();
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2>Clientes por Apellido</h2>
+    <a asp-action="Ejercicios" class="btn btn-outline-secondary btn-sm">← Volver a ejercicios</a>
+</div>
+
+<form asp-action="ClientesPorApellido" method="get" class="card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label">Buscar por apellido (contiene)</label>
+            <input type="text" name="apellido" value="@apellido" class="form-control" placeholder="Ej: SMITH" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+        </div>
+        <div class="col-md-3">
+            <a asp-action="ClientesPorApellido" class="btn btn-outline-secondary w-100">Limpiar</a>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(apellido))
+{
+    <p class="text-muted">Clientes con apellido que contiene "<strong>@apellido</strong>": <strong>@Model.Count()</strong> resultados</p>
+
+    <table class="table table-striped table-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Nombre completo</th>
+                <th>Email</th>
+                <th>Activo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int i = 1; }
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@i++</td>
+                    <td><strong>@c.FirstName @c.LastName</strong></td>
+                    <td>@(c.Email ?? "—")</td>
+                    <td>
+                        @if (c.Activebool)
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactivo</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">No se encontraron clientes con ese apellido.</div>
+    }
+}

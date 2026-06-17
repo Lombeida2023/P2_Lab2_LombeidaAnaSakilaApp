@@ -1,0 +1,51 @@
+@model IEnumerable<SakilaApp.Models.Actor>
+
+@{
+    ViewData["Title"] = "Actores";
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Actores</h2>
+        @if (User.IsInRole("Administrador") || User.IsInRole("Operador"))
+        {
+            <a asp-action="Create" class="btn btn-success">+ Nuevo actor</a>
+        }
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Última actualización</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(m => item.FirstName)</td>
+                        <td>@Html.DisplayFor(m => item.LastName)</td>
+                        <td>@Html.DisplayFor(m => item.LastUpdate)</td>
+                        <td>
+                            @if (User.IsInRole("Administrador") || User.IsInRole("Operador"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.ActorId" class="btn btn-sm btn-outline-primary">Editar</a>
+                            }
+                            <a asp-action="Details" asp-route-id="@item.ActorId" class="btn btn-sm btn-outline-info">Detalles</a>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.ActorId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

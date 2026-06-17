@@ -1,0 +1,135 @@
+@{
+    ViewData["Title"] = "Panel de Administrador";
+}
+
+<!-- Hero -->
+<div class="px-4 py-5 mb-4 rounded-3" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+    <div class="container-fluid py-3 text-white">
+        <h1 class="display-6 fw-bold">🎬 SakilaApp</h1>
+        <p class="col-md-8 fs-5 text-white-50">Panel de Administrador — Base de datos Sakila con ASP.NET Core MVC y Entity Framework Core.</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Sección CRUD -->
+    <h5 class="text-uppercase text-muted fw-semibold mb-3 border-bottom pb-2">Módulos CRUD</h5>
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="fs-1">🎥</span>
+                    </div>
+                    <h5 class="card-title fw-bold">Películas</h5>
+                    <p class="card-text text-muted flex-grow-1">Gestiona el catálogo completo de películas, duración, idioma y categorías.</p>
+                    <a asp-controller="Films" asp-action="Index" class="btn btn-primary mt-2">Ver películas</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="fs-1">🎭</span>
+                    </div>
+                    <h5 class="card-title fw-bold">Actores</h5>
+                    <p class="card-text text-muted flex-grow-1">Consulta y gestiona el listado de actores registrados en la base de datos.</p>
+                    <a asp-controller="Actors" asp-action="Index" class="btn btn-success mt-2">Ver actores</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="fs-1">👥</span>
+                    </div>
+                    <h5 class="card-title fw-bold">Clientes</h5>
+                    <p class="card-text text-muted flex-grow-1">Consulta clientes registrados, filtra por apellido y revisa sus alquileres.</p>
+                    <a asp-controller="Customers" asp-action="Index" class="btn btn-info mt-2 text-white">Ver clientes</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="fs-1">🏷️</span>
+                    </div>
+                    <h5 class="card-title fw-bold">Categorías</h5>
+                    <p class="card-text text-muted flex-grow-1">Administra las categorías de géneros cinematográficos disponibles.</p>
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-warning mt-2">Ver categorías</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-3">
+                        <span class="fs-1">🌐</span>
+                    </div>
+                    <h5 class="card-title fw-bold">Idiomas</h5>
+                    <p class="card-text text-muted flex-grow-1">Gestiona los idiomas disponibles para las películas del catálogo.</p>
+                    <a asp-controller="Languages" asp-action="Index" class="btn btn-secondary mt-2">Ver idiomas</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sección Consultas LINQ -->
+    <h5 class="text-uppercase text-muted fw-semibold mb-3 border-bottom pb-2">Consultas LINQ — Retos</h5>
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 border-start border-4 border-primary shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold text-primary">Películas</h6>
+                    <ul class="list-unstyled small text-muted mb-3">
+                        <li>→ Por categoría (Drama, Comedy…)</li>
+                        <li>→ Por duración o año</li>
+                        <li>→ Búsqueda avanzada</li>
+                        <li>→ Actores por película</li>
+                    </ul>
+                    <a asp-controller="Films" asp-action="Ejercicios" class="btn btn-outline-primary btn-sm">Ver ejercicios</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 border-start border-4 border-success shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold text-success">Actores</h6>
+                    <ul class="list-unstyled small text-muted mb-3">
+                        <li>→ Top 10 actores con más películas</li>
+                        <li>→ Películas por actor</li>
+                        <li>→ Actor con más apariciones</li>
+                    </ul>
+                    <a asp-controller="Actors" asp-action="Ejercicios" class="btn btn-outline-success btn-sm">Ver ejercicios</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 border-start border-4 border-info shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title fw-bold text-info">Clientes</h6>
+                    <ul class="list-unstyled small text-muted mb-3">
+                        <li>→ Clientes por apellido</li>
+                        <li>→ Ciudades por país</li>
+                        <li>→ Top 10 con más alquileres</li>
+                    </ul>
+                    <a asp-controller="Customers" asp-action="Ejercicios" class="btn btn-outline-info btn-sm">Ver ejercicios</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Sensitive config
+appsettings.json
+
+# VS / Rider
+.vs/
+*.user
+*.suo
+.idea/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+packages/

@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Ejercicios – Clientes y Ciudades";
+}
+
+<h2 class="mb-4">Ejercicios – Clientes y Ciudades (Sakila)</h2>
+
+<div class="row g-4">
+
+    <div class="col-12">
+        <h4 class="text-danger border-bottom pb-1">Retos</h4>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">23. Clientes por apellido</h6>
+                <p class="card-text text-muted small">Busca clientes cuyo apellido contenga una cadena específica.</p>
+                <a asp-action="ClientesPorApellido" class="btn btn-outline-danger btn-sm">Buscar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">24. Ciudades por país</h6>
+                <p class="card-text text-muted small">Muestra las ciudades que pertenecen a un país específico.</p>
+                <a asp-action="CiudadesPorPais" class="btn btn-outline-danger btn-sm">Buscar</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="card-title">25. Clientes con más de 20 alquileres</h6>
+                <p class="card-text text-muted small">Lista de clientes que han realizado más de 20 alquileres.</p>
+                <a asp-action="ClientesMasAlquileres" class="btn btn-outline-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+</div>
