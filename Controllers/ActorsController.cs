@@ -118,16 +118,16 @@ namespace SakilaApp.Controllers
         // EJERCICIOS
         // ──────────────────────────────────────────────────────────────────────
 
-        // Ejercicio 11 – 5 actores siguientes después del primero, ordenados por apellido
-        //public async Task<IActionResult> Ejercicio11()
-        //{
-        //    var actores = await _context.Actors
-        //        .OrderBy(a => a.LastName)
-        //        .Skip(1)
-        //        .Take(5)
-        //        .ToListAsync();
-        //    return View("Index", actores);
-        //}
+        // Q2 – Ejercicio 11: 5 actores siguientes después del primero, ordenados por apellido
+        public async Task<IActionResult> Ejercicio11()
+        {
+            var actores = await _context.Actors
+                .OrderBy(a => a.LastName)
+                .Skip(1)
+                .Take(5)
+                .ToListAsync();
+            return View("Index", actores);
+        }
 
         // Ejercicio 12 – 5 actores cuyos nombres empiecen con N o terminen con N
         //public async Task<IActionResult> Ejercicio12()

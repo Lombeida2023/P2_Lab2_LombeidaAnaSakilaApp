@@ -169,36 +169,6 @@
     <div class="col-md-6 col-lg-4">
         <div class="card h-100">
             <div class="card-body">
-                <h6 class="card-title">16. Conteo por categoría</h6>
-                <p class="card-text text-muted small">Cuántas películas tiene cada categoría.</p>
-                <a asp-action="ConteoCategoria" class="btn btn-outline-success btn-sm">Ver</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-lg-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="card-title">17. Cuántas son PG</h6>
-                <p class="card-text text-muted small">Cantidad de películas con clasificación PG.</p>
-                <a asp-action="ConteoPG" class="btn btn-outline-success btn-sm">Ver</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-lg-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="card-title">18. Total de películas</h6>
-                <p class="card-text text-muted small">Cantidad total de películas en la base de datos.</p>
-                <a asp-action="TotalPeliculas" class="btn btn-outline-success btn-sm">Ver</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-lg-4">
-        <div class="card h-100">
-            <div class="card-body">
                 <h6 class="card-title">19. Costo reemplazo &gt; $20</h6>
                 <p class="card-text text-muted small">Películas con ReplacementCost mayor a $20.</p>
                 <a asp-action="CostoReemplazoMayor20" class="btn btn-outline-success btn-sm">Ver</a>
@@ -241,22 +211,117 @@
         </div>
     </div>
 
+    <!-- EJERCICIOS LINQ – ACTIVIDAD -->
+    <div class="col-12 mt-4">
+        <h4 class="text-warning border-bottom pb-1">Ejercicios LINQ – Actividad (10 seleccionados)</h4>
+    </div>
+
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100">
+        <div class="card h-100 border-warning">
+            <div class="card-header bg-warning text-dark fw-bold small">Cuartil I – Básico</div>
             <div class="card-body">
-                <h6 class="card-title">Promedio duración por categoría</h6>
-                <p class="card-text text-muted small">Duración promedio (minutos) de películas por categoría.</p>
-                <a asp-action="PromedioPorCategoria" class="btn btn-outline-danger btn-sm">Ver</a>
+                <h6 class="card-title">Ej. 1 – 10 películas ordenadas A–Z</h6>
+                <p class="card-text text-muted small">OrderBy(Title) + Take(10).</p>
+                <a asp-action="Ejercicio01" class="btn btn-warning btn-sm">Ver</a>
             </div>
         </div>
     </div>
 
     <div class="col-md-6 col-lg-4">
-        <div class="card h-100">
+        <div class="card h-100 border-warning">
+            <div class="card-header bg-warning text-dark fw-bold small">Cuartil I – Básico</div>
             <div class="card-body">
-                <h6 class="card-title">Categoría con más películas</h6>
-                <p class="card-text text-muted small">La categoría que contiene la mayor cantidad de títulos.</p>
-                <a asp-action="CategoriaMasPeliculas" class="btn btn-outline-danger btn-sm">Ver</a>
+                <h6 class="card-title">Ej. 4 – Título empieza con A</h6>
+                <p class="card-text text-muted small">Where + StartsWith("A") + Take(10).</p>
+                <a asp-action="Ejercicio04" class="btn btn-warning btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-info">
+            <div class="card-header bg-info text-dark fw-bold small">Cuartil II – Intermedio</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 11 – 5 actores (skip 1, apellido A–Z)</h6>
+                <p class="card-text text-muted small">OrderBy + Skip(1) + Take(5) — en ActorsController.</p>
+                <a asp-controller="Actors" asp-action="Ejercicio11" class="btn btn-info btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-info">
+            <div class="card-header bg-info text-dark fw-bold small">Cuartil II – Intermedio</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 15 – 10 películas con su idioma</h6>
+                <p class="card-text text-muted small">Include(Language) + Take(10).</p>
+                <a asp-action="Ejercicio15" class="btn btn-info btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white fw-bold small">Cuartil III – Avanzado</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 21 – 10 películas de Action</h6>
+                <p class="card-text text-muted small">Where + Any(Category == "Action") + Take(10).</p>
+                <a asp-action="Ejercicio21" class="btn btn-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white fw-bold small">Cuartil III – Avanzado</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 22 – 5 más largas de Drama</h6>
+                <p class="card-text text-muted small">Where + OrderByDescending(Length) + Take(5).</p>
+                <a asp-action="Ejercicio22" class="btn btn-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white fw-bold small">Cuartil III – Avanzado</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 25 – 10 películas de Family (A–Z)</h6>
+                <p class="card-text text-muted small">Where + OrderBy(Title) + Take(10).</p>
+                <a asp-action="Ejercicio25" class="btn btn-success btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white fw-bold small">Cuartil IV – Desafío</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 31 – Actor apellido empieza con S</h6>
+                <p class="card-text text-muted small">Where + Any(LastName.StartsWith("S")) + Take(10).</p>
+                <a asp-action="Ejercicio31" class="btn btn-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white fw-bold small">Cuartil IV – Desafío</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 36 – Action + actor apellido empieza con C</h6>
+                <p class="card-text text-muted small">Where con dos Any: categoría Action y apellido C.</p>
+                <a asp-action="Ejercicio36" class="btn btn-danger btn-sm">Ver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-danger">
+            <div class="card-header bg-danger text-white fw-bold small">Cuartil IV – Desafío</div>
+            <div class="card-body">
+                <h6 class="card-title">Ej. 38 – Horror + actor apellido termina con S</h6>
+                <p class="card-text text-muted small">Where con dos Any: Horror y EndsWith("S").</p>
+                <a asp-action="Ejercicio38" class="btn btn-danger btn-sm">Ver</a>
             </div>
         </div>
     </div>
