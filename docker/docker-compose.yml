@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: sakila
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=sakila;Username=postgres;Password=${DB_PASSWORD}"
+      ASPNETCORE_ENVIRONMENT: Development
+      Authentication__Google__ClientId: "${GOOGLE_CLIENT_ID}"
+      Authentication__Google__ClientSecret: "${GOOGLE_CLIENT_SECRET}"
+      PayPhone__Token: "${PAYPHONE_TOKEN}"
+      PayPhone__StoreId: "${PAYPHONE_STORE_ID}"
+      PayPal__ClientId: "${PAYPAL_CLIENT_ID}"
+      PayPal__ClientSecret: "${PAYPAL_CLIENT_SECRET}"
+      PayPal__BaseUrl: "https://api-m.sandbox.paypal.com"
+      PayPal__ReturnUrl: "http://localhost:8080/Payment/Success"
+      PayPal__CancelUrl: "http://localhost:8080/Payment/Cancel"
+      EmailSettings__SmtpServer: "smtp.gmail.com"
+      EmailSettings__SmtpPort: "587"
+      EmailSettings__SenderName: "Sakila App"
+      EmailSettings__SenderEmail: "${EMAIL_SENDER}"
+      EmailSettings__Password: "${EMAIL_PASSWORD}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
