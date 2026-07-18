@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SakilaApp.Data;
@@ -6,6 +7,12 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using SakilaApp.Services;
 using SakilaApp.Settings;
 
+using SakilaApp.Services.Payments;
+using SakilaApp.Settings;
+
+var cultura = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentCulture = cultura;
+CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,6 +50,16 @@ builder.Services
         options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
     });
 
+builder.Services.Configure<PayPhoneSettings>(
+    builder.Configuration.GetSection("PayPhone"));
+
+builder.Services.AddHttpClient<PayPhoneApiLinkService>();
+
+builder.Services.Configure<PayPalSettings>(
+    builder.Configuration.GetSection("PayPal"));
+
+builder.Services.AddHttpClient<PayPalService>();
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -67,6 +84,8 @@ app.MapRazorPages();
 
 using (var scope = app.Services.CreateScope())
 {
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await db.Database.MigrateAsync();
     await IdentitySeeder.SeedAsync(scope.ServiceProvider);
 }
 

@@ -33,6 +33,20 @@ using Microsoft.AspNetCore.Identity;
                   user = new IdentityUser { UserName = Email, Email = Email, EmailConfirmed = true };
                   await userManager.CreateAsync(user, Password);
               }
+              else
+              {
+                  if (!user.EmailConfirmed)
+                  {
+                      user.EmailConfirmed = true;
+                      await userManager.UpdateAsync(user);
+                  }
+                  if (!await userManager.CheckPasswordAsync(user, Password))
+                  {
+                      var token = await userManager.GeneratePasswordResetTokenAsync(user);
+                      await userManager.ResetPasswordAsync(user, token, Password);
+                  }
+              }
+
               if (!await userManager.IsInRoleAsync(user, Rol))
                   await userManager.AddToRoleAsync(user, Rol);
           }
