@@ -18,3 +18,5 @@ appsettings.json
 # NuGet
 *.nupkg
 packages/
+
+docker/.env

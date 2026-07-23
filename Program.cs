@@ -59,6 +59,7 @@ builder.Services.Configure<PayPalSettings>(
     builder.Configuration.GetSection("PayPal"));
 
 builder.Services.AddHttpClient<PayPalService>();
+builder.Services.AddHttpClient<OllamaService>();
 
 var app = builder.Build();
 
